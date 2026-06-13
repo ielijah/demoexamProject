@@ -16,7 +16,7 @@ namespace demoexamProject
         public Form2(string role)
         {
             InitializeComponent();
-            this.Text = $"Привет, {role}!";
+            toolStripStatusLabel1.Text = $"Привет, {role}!";
             LoadMaterials();
         }
 
@@ -27,9 +27,7 @@ namespace demoexamProject
 
             try
             {
-                string connString = "Host=localhost;Port=5432;Username=postgres;Password=pimmini;Database=mozaika";
-
-                using (var conn = new NpgsqlConnection(connString))
+                using (var conn = new NpgsqlConnection(Program.connString))
                 {
                     conn.Open(); 
 
@@ -62,14 +60,17 @@ namespace demoexamProject
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка при загрузке материалов: " + ex.Message);
+                Program.ShowError(ex, "Ошибка при загрузке материалов: ");
             }
         }
 
 
         private void Form2_FormClosed(object sender, FormClosedEventArgs e)
         {
-            Application.Exit();
+            if (Program.ShowQuestion("Вы уверены, что хотите завершить работу программы?") == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)

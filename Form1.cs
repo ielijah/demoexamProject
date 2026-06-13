@@ -22,7 +22,7 @@ namespace demoexamProject
         {
             try 
             {
-                var conn = new NpgsqlConnection("Host=localhost;Port=5432;Username=postgres;Password=pimmini;Database=mozaika");
+                var conn = new NpgsqlConnection(Program.connString);
                 conn.Open();
 
                 string sql = @"SELECT r.name FROM ""user"" u JOIN role r ON u.role_id = r.id WHERE u.login = @login AND u.password = @password";
@@ -42,12 +42,12 @@ namespace demoexamProject
                 }
                 else
                 {
-                    MessageBox.Show("Неверный логин или пароль.");
+                    Program.ShowWarning("Неверный логин или пароль.");
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Произошла ошибка: " + ex.Message);
+                Program.ShowError(ex);
             }
 
         }

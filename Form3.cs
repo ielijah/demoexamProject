@@ -13,7 +13,6 @@ namespace demoexamProject
 {
     public partial class Form3 : Form
     {
-        string connString = "Host=localhost;Port=5432;Username=postgres;Password=pimmini;Database=mozaika";
         public Form3()
         {
             InitializeComponent();
@@ -23,18 +22,18 @@ namespace demoexamProject
         {
             try
             {
-                decimal price = Convert.ToDecimal(txtPrice.Text.Replace('.', ','));
-                decimal stock = Convert.ToDecimal(txtStock.Text.Replace('.', ','));
-                decimal min = Convert.ToDecimal(txtMin.Text.Replace('.', ','));
-                decimal pack = Convert.ToDecimal(txtPack.Text.Replace('.', ','));
+                decimal price = Convert.ToDecimal(txtPrice.Text.Replace('.', ',')); // Используй NumericUpDown и свойства ThousandsSeparator, Minimum, Maximum  
+                decimal stock = Convert.ToDecimal(txtStock.Text.Replace('.', ',')); // Используй NumericUpDown и свойства ThousandsSeparator, Minimum, Maximum  
+                decimal min = Convert.ToDecimal(txtMin.Text.Replace('.', ',')); // Используй NumericUpDown и свойства ThousandsSeparator, Minimum, Maximum  
+                decimal pack = Convert.ToDecimal(txtPack.Text.Replace('.', ',')); // Используй NumericUpDown и свойства ThousandsSeparator, Minimum, Maximum  
 
                 if (price < 0 || min < 0)
                 {
-                    MessageBox.Show("Ошибка: Цена и мин. количество не могут быть меньше нуля!", "Внимание");
+                    Program.ShowWarning("Ошибка: Цена и мин. количество не могут быть меньше нуля!");
                     return;
                 }
 
-                using (var conn = new NpgsqlConnection(connString))
+                using (var conn = new NpgsqlConnection(Program.connString))
                 {
                     conn.Open();
 
@@ -56,19 +55,20 @@ namespace demoexamProject
 
                     cmd.ExecuteNonQuery();
 
-                    MessageBox.Show("Ура! Материал добавлен!");
+                    //MessageBox.Show("Ура! Материал добавлен!");//колхоз
+                    Program.ShowInfo("Ура! Материал добавлен!");//Текстовку поменять
                     this.Close(); 
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка: " + ex.Message);
+                Program.ShowError(ex);
             }
         }
 
-        private void Form3_Load(object sender, EventArgs e)
+        private void Form3_Load(object sender, EventArgs e)//Куда тут  try-catch девался?
         {
-            using (var conn = new NpgsqlConnection(connString))
+            using (var conn = new NpgsqlConnection(Program.connString))
             {
                 conn.Open();
 
